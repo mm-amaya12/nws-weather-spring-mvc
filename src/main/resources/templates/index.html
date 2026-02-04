@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>NWS Weather Checker</title>
+    <link rel="stylesheet" href="/styles.css">
+
+</head>
+<body>
+<div class="container">
+<h1>National Weather Service Forecast</h1>
+
+<form th:object="${weatherForm}" method="post" action="/forecast">
+
+    <label>Latitude:</label>
+    <input type="number" step="0.0001" th:field="*{latitude}">
+    <div class="error" th:if="${#fields.hasErrors('latitude')}" th:errors="*{latitude}"></div>
+
+
+    <br><br>
+
+    <label>Longitude:</label>
+    <input type="number" step="0.0001" th:field="*{longitude}">
+    <div class="error" th:if="${#fields.hasErrors('longitude')}" th:errors="*{longitude}"></div>
+
+
+    <br><br>
+
+    <button type="submit">Get Forecast</button>
+</form>
+</div>
+</body>
+</html>
+

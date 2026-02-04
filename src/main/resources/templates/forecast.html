@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="stylesheet" href="/styles.css">
+    <meta charset="UTF-8">
+    <title>Forecast</title>
+</head>
+<body>
+<div class="container">
+<h1>Forecast Results</h1>
+
+<p>
+    Office: <strong th:text="${office}"></strong>
+    | Grid: <span th:text="${gridX}"></span>, <span th:text="${gridY}"></span>
+</p>
+
+<div th:each="p : ${periods}" class="card">
+    <h3 th:text="${p.name}"></h3>
+    <p>
+        <strong th:text="${p.temperature}"></strong><span th:text="${p.temperatureUnit}"></span>
+        — <span th:text="${p.shortForecast}"></span>
+    </p>
+    <p th:text="${p.detailedForecast}"></p>
+</div>
+
+<p><a href="/">Back</a></p>
+</div>
+</body>
+</html>
+
+
